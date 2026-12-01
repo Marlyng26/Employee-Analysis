@@ -1,33 +1,11 @@
-#### Data Modeling
+# Looking up employees, departments, and pay in PostgreSQL
 
-Inspect the CSVs and sketch out an ERD of the tables. Feel free to use a tool like [http://www.quickdatabasediagrams.com](http://www.quickdatabasediagrams.com).
+A salary record has an employee number. To tell which department that person worked in, I had to follow that number through the department assignments. The [eight SQL queries](EmployeeSQL/QUERIES.sql) show how the six tables fit together.
 
-#### Data Engineering
+The queries cover hires in 1986, department managers, Sales and Development staff, and the most common last names. The [salary notebook](Bonus.ipynb) takes a second look at pay in pandas. A [saved salary histogram](Histo_Employee_Salary_Range.png) is available to view without a database.
 
-* Use the information you have to create a table schema for each of the six CSV files. Remember to specify data types, primary keys, foreign keys, and other constraints.
+## Reproduce the queries
 
-  * For the primary keys check to see if the column is unique, otherwise create a [composite key](https://en.wikipedia.org/wiki/Compound_key). Which takes to primary keys in order to uniquely identify a row.
-  * Be sure to create tables in the correct order to handle foreign keys.
+Create a fresh PostgreSQL database and run the [schema](schematable.sql). Supply the matching employee dataset separately. Load titles and departments first, then employees, followed by salaries, department assignments, and managers. Run the query file against the populated database.
 
-* Import each CSV file into the corresponding SQL table. **Note** be sure to import the data in the same order that the tables were created and account for the headers when importing to avoid errors.
-
-#### Data Analysis
-1. List the following details of each employee: employee number, last name, first name, sex, and salary.
-
-2. List first name, last name, and hire date for employees who were hired in 1986.
-
-3. List the manager of each department with the following information: department number, department name, the manager's employee number, last name, first name.
-
-4. List the department of each employee with the following information: employee number, last name, first name, and department name.
-
-5. List first name, last name, and sex for employees whose first name is "Hercules" and last names begin with "B."
-
-6. List all employees in the Sales department, including their employee number, last name, first name, and department name.
-
-7. List all employees in the Sales and Development departments, including their employee number, last name, first name, and department name.
-
-8. In descending order, list the frequency count of employee last names, i.e., how many employees share each last name.
-
-
-
-For the anaysis, critical thinking was required to determine which codes should be written to extract required information. The Postgres SQL was used to obtain the information which is a useful skill the analyst has one year experience with. 
+The repository contains the table definitions, query text, notebook, and chart. The original employee CSVs are a separate input.

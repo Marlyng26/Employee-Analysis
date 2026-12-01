@@ -11,7 +11,7 @@ public."Employee".emp_no = public."Salaries".emp_no;
 --2. List the employees who were hired in 1986: first name, last name, and hire date
 SELECT first_name, last_name, hire_date
 FROM public."Employee"
-WHERE hire_date BETWEEN '01/01/1986' AND '12/31/1986';
+WHERE hire_date >= DATE '1986-01-01' AND hire_date < DATE '1987-01-01';
 
 --3. For each manager list department number, department name, the manager's employee number, last name, first name.
 SELECT public."department".dept_no, public."department".dept_name, public."Employee".emp_no, public."Employee".last_name, public."Employee".first_name
