@@ -1,18 +1,18 @@
 CREATE TABLE "Employee" (
     "emp_no" int   NOT NULL,
     "emp_title_id" varchar(30)   NOT NULL,
-    "birth_date" varchar(10)   NOT NULL,
+    "birth_date" date   NOT NULL,
     "first_name" varchar(30)   NOT NULL,
     "last_name" varchar(30)   NOT NULL,
     "sex" char(1)   NOT NULL,
-    "hire_date" varchar(10)   NOT NULL,
+    "hire_date" date   NOT NULL,
     CONSTRAINT "pk_Employee" PRIMARY KEY (
         "emp_no"
      )
 );
 
 CREATE TABLE "Salaries" (
-    "emp_no" varchar(10)   NOT NULL,
+    "emp_no" int   NOT NULL,
     "salary" int   NOT NULL
 );
 
@@ -22,7 +22,7 @@ CREATE TABLE "dept_manager" (
 );
 
 CREATE TABLE "dept_employee" (
-    "emp_no" varchar(10)   NOT NULL,
+    "emp_no" int   NOT NULL,
     "dept_no" varchar(10)   NOT NULL
 );
 
@@ -42,18 +42,9 @@ CREATE TABLE "titles" (
      )
 );
 
-ALTER TABLE "Employee" ADD CONSTRAINT "fk_Employee_emp_title_id" FOREIGN KEY("emp_title_id")
-REFERENCES "Employee" ("emp_no");
-
-ALTER TABLE "Salaries" ADD CONSTRAINT "fk_Salaries_emp_no" FOREIGN KEY("emp_no")
-REFERENCES "Employee" ("emp_no");
-
-ALTER TABLE "dept_employee" ADD CONSTRAINT "fk_dept_employee_emp_no" FOREIGN KEY("emp_no")
-REFERENCES "dept_manager" ("emp_no");
-
-ALTER TABLE "dept_employee" ADD CONSTRAINT "fk_dept_employee_dept_no" FOREIGN KEY("dept_no")
-REFERENCES "department" ("dept_no");
-
-ALTER TABLE "titles" ADD CONSTRAINT "fk_titles_title_no" FOREIGN KEY("title_no")
-REFERENCES "Employee" ("emp_title_id");
-
+ALTER TABLE "Employee" ADD FOREIGN KEY ("emp_title_id") REFERENCES "titles" ("title_no");
+ALTER TABLE "Salaries" ADD FOREIGN KEY ("emp_no") REFERENCES "Employee" ("emp_no");
+ALTER TABLE "dept_employee" ADD FOREIGN KEY ("emp_no") REFERENCES "Employee" ("emp_no");
+ALTER TABLE "dept_employee" ADD FOREIGN KEY ("dept_no") REFERENCES "department" ("dept_no");
+ALTER TABLE "dept_manager" ADD FOREIGN KEY ("emp_no") REFERENCES "Employee" ("emp_no");
+ALTER TABLE "dept_manager" ADD FOREIGN KEY ("dept_no") REFERENCES "department" ("dept_no");
